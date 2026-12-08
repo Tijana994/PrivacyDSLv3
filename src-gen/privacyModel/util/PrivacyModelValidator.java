@@ -1449,7 +1449,7 @@ public class PrivacyModelValidator extends EObjectValidator {
 			+ "\t\t\t\t\ttr.what.actions->exists(act| act = Action::Transfer) and\n"
 			+ "\t\t\t\t\tnot(tr.whose = null) and tr.whose = self.whose and not(tr.whom = null) and\n"
 			+ "\t\t\t\t\ttr.what.datas->exists(d| self.what.datas->exists(sd| sd.privacydata = d.privacydata)) and\n"
-			+ "\t\t\t\t\t(tr.when = null or self.when = null or privacyPolicy.privacyPolicyHelper.doesIntervalStartBeforeInterval(tr.when, self.when)))\n"
+			+ "\t\t\t\t\t(tr.when = null or self.when = null or not(privacyPolicy.privacyPolicyHelper.isDateBeforeInterval(tr.when, privacyPolicy.privacyPolicyHelper.endOfTime(self.when)))))\n"
 			+ "\t\t\t\t->forAll(tr| privacyPolicy.notifications->exists(notification| notification.causedBy = self and\n"
 			+ "\t\t\t\t\tnotification.type = NotificationType::ExecutedErasure and notification.receivers->includes(tr.whom)))\n"
 			+ "\t\t\tendif\n" + "}.status";
@@ -1483,7 +1483,7 @@ public class PrivacyModelValidator extends EObjectValidator {
 			+ "\t\t\t\t\ttr.what.actions->exists(act| act = Action::Transfer) and\n"
 			+ "\t\t\t\t\tnot(tr.whose = null) and tr.whose = self.whose and not(tr.whom = null) and\n"
 			+ "\t\t\t\t\ttr.what.datas->exists(d| self.what.datas->exists(sd| sd.privacydata = d.privacydata)) and\n"
-			+ "\t\t\t\t\t(tr.when = null or self.when = null or privacyPolicy.privacyPolicyHelper.doesIntervalStartBeforeInterval(tr.when, self.when)))\n"
+			+ "\t\t\t\t\t(tr.when = null or self.when = null or not(privacyPolicy.privacyPolicyHelper.isDateBeforeInterval(tr.when, privacyPolicy.privacyPolicyHelper.endOfTime(self.when)))))\n"
 			+ "\t\t\t\t->forAll(tr| privacyPolicy.notifications->exists(notification| notification.causedBy = self and\n"
 			+ "\t\t\t\t\tnotification.type = NotificationType::ExecutedRectification and notification.receivers->includes(tr.whom)))\n"
 			+ "\t\t\tendif\n" + "}.status";
